@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/calendar_event.dart';
+import '../../dashboard/logic/upcoming_controller.dart';
 import '../logic/events_controller.dart';
 
 class EventEditorScreen extends ConsumerStatefulWidget {
@@ -88,6 +89,8 @@ class _EventEditorScreenState extends ConsumerState<EventEditorScreen> {
                 _startAt.month,
                 _startAt.day,
               );
+              ref.invalidate(eventsForSelectedDayProvider);
+              ref.invalidate(upcomingEventsProvider);
               if (!mounted) return;
               Navigator.of(context).pop();
             },
